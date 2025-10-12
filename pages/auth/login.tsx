@@ -12,7 +12,7 @@ export default function Login({ navigation }: any) {
             </Text>
             
             <View className="w-full max-w-md mx-auto">
-            <Text className='font-bold text-lg mb-1'>Email</Text>
+            <Text className='font-bold text-lg mb-1'>Correo Electronico</Text>
             <TextInput 
                 className='border-2 rounded-xl p-3 w-full mb-4'
                 keyboardType='email-address'
@@ -20,7 +20,7 @@ export default function Login({ navigation }: any) {
                 placeholder='correo@gmail.com'
             />
             
-            <Text className='font-bold text-lg mb-1'>Password</Text>
+            <Text className='font-bold text-lg mb-1'>Contraseña</Text>
             <TextInput
                 className='border-2 rounded-xl p-3 w-full mb-6'
                 secureTextEntry={true}
