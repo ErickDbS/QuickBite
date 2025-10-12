@@ -1,27 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Login from './pages/auth/login';
+import Register from './pages/auth/register';
+import Home from './pages/home';
 import "./global.css"
+
+const Stack = createNativeStackNavigator()
 
 export default function App() {
   return (
-    <View className="flex-1 justify-center items-center bg-gray-300">
-      <Text className="text-2xl font-bold text-green-600 w-1/2 text-center">
-        Iniciar Sesion
-      </Text>
-      <Text className='font-bold text-lg text-start w-1/2 py-2'>Email</Text>
-      <TextInput className='border-2 border-green-600 rounded-xl p-1 w-1/2' 
-        keyboardType='email-address'
-        autoCapitalize='none'
-        placeholder='correo@gamil.com'/>
-      <Text className='font-bold text-lg text-start w-1/2 py-2'>Password</Text>
-      <TextInput className='border-2 border-green-600 rounded-xl p-1 w-1/2' 
-        secureTextEntry={true}
-      />
-      <TouchableOpacity className='bg-green-600 rounded-2xl justify-center p-1 w-1/2 mt-5'>
-        <Text className="text-xl text-black font-bold text-center">Ingresar</Text>
-      </TouchableOpacity>
-      <StatusBar style="auto" /> 
-    </View>
-  );
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="Login" options={{headerShown: false}} component={Login}/>
+        <Stack.Screen name="Register" options={{headerShown: false}} component={Register}/>
+        <Stack.Screen name="Home" options={{headerShown: false}} component={Home}/>
+      </Stack.Navigator>
+    </NavigationContainer>
+  )
 }
  
