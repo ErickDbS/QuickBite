@@ -21,8 +21,7 @@ export default function Register({ navigation }: any) {
 
   const registerSchema = Yup.object().shape({
     nombre: Yup.string().required("El nombre es requerido"),
-    apellidoPaterno: Yup.string().required("El apellido paterno es requerido"),
-    apellidoMaterno: Yup.string().required("El apellido materno es requerido"),
+    apellido: Yup.string().required("El apellido es requerido"),
     email: Yup.string().email("El correo es invalido").required("El correo es requerido"),
     password: Yup.string().min(6, "La contraseña debe tener al menos 6 caracteres").required("La contraseña es requerida"),
     confirmPassword: Yup.string()
@@ -39,7 +38,7 @@ export default function Register({ navigation }: any) {
     console.log('Registro:', values);
     navigation.reset({
       index: 0,
-      routes: [{ name: 'Home' }]
+      routes: [{ name: 'FYP' }]
     })
   }
   
@@ -54,8 +53,7 @@ export default function Register({ navigation }: any) {
         <Formik
           initialValues={{
             nombre: '',
-            apellidoPaterno: '',
-            apellidoMaterno: '',
+            apellido: '',
             email: '',
             password: '',
             confirmPassword: ''
@@ -77,28 +75,16 @@ export default function Register({ navigation }: any) {
                 <Text className='text-red-600 mb-3'>{errors.nombre}</Text>
               )}
 
-              <Text className='font-bold text-lg mb-1 mt-3'>Apellido Paterno</Text>
+              <Text className='font-bold text-lg mb-1 mt-3'>Apellido</Text>
               <TextInput
                 className='border-2 rounded-xl p-3 w-full mb-1'
                 placeholder='Mi apellido'
-                onChangeText={handleChange('apellidoPaterno')}
-                onBlur={handleBlur('apellidoPaterno')}
-                value={values.apellidoPaterno}
+                onChangeText={handleChange('apellido')}
+                onBlur={handleBlur('apellido')}
+                value={values.apellido}
               />
-              {errors.apellidoPaterno && touched.apellidoPaterno && (
-                <Text className='text-red-600 mb-3'>{errors.apellidoPaterno}</Text>
-              )}
-
-              <Text className='font-bold text-lg mb-1 mt-3'>Apellido Materno</Text>
-              <TextInput
-                className='border-2 rounded-xl p-3 w-full mb-1'
-                placeholder='Mi apellido'
-                onChangeText={handleChange('apellidoMaterno')}
-                onBlur={handleBlur('apellidoMaterno')}
-                value={values.apellidoMaterno}
-              />
-              {errors.apellidoMaterno && touched.apellidoMaterno && (
-                <Text className='text-red-600 mb-3'>{errors.apellidoMaterno}</Text>
+              {errors.apellido && touched.apellido && (
+                <Text className='text-red-600 mb-3'>{errors.apellido}</Text>
               )}
               
               <Text className='font-bold text-lg mb-1 mt-3'>Correo Electronico</Text>
@@ -150,8 +136,7 @@ export default function Register({ navigation }: any) {
                   } else {
                     setTouched({
                       nombre: true,
-                      apellidoPaterno: true,
-                      apellidoMaterno: true,
+                      apellido: true,
                       email: true,
                       password: true,
                       confirmPassword: true

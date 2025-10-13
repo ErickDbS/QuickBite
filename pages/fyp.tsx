@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 const { height } = Dimensions.get("window");
 
-export default function FYP() {
+export default function FYP({ navigation}: any) {
     const [currentIndex, setCurrentIndex] = useState(0)
     const videoRefs = useRef<(Video | null)[]>([])
     const [isPlaying, setIsPlaying] = useState(true)
