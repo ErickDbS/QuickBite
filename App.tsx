@@ -5,7 +5,7 @@ import Register from "./pages/auth/register";
 import FYP from "./pages/fyp";
 import "./global.css";
 import Landing from "./pages/landing";
-
+import Home from "./pages/home";
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -26,6 +26,11 @@ export default function App() {
                     name="Register"
                     options={{ headerShown: false }}
                     component={Register}
+                />
+                <Stack.Screen
+                    name="Home"
+                    options={{ headerShown: false }}
+                    component={Home}
                 />
                 <Stack.Screen
                     name="FYP"
