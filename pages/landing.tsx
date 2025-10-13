@@ -40,6 +40,15 @@ const Landing = ({ navigation }: any) => {
                             Iniciar Sesión
                         </Text>
                     </TouchableOpacity>
+                    {/* Mas tarde */}
+                    <TouchableOpacity
+                        onPress={() => navigation.navigate("FYP")}
+                        className="mt-[1rem] rounded-2xl p-4 w-[50%] justify-center items-center mx-auto"
+                    >
+                        <Text className="text-lg text-green-400 font-bold">
+                            Mas tarde
+                        </Text>
+                    </TouchableOpacity>
 
                     {/* Registrarse */}
                     <View className="flex-col justify-center items-center mt-4">

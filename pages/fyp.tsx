@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { View, FlatList, Dimensions, TouchableWithoutFeedback, Animated } from "react-native";
 import { Video, ResizeMode } from "expo-av";
 import { Ionicons } from "@expo/vector-icons";
@@ -25,7 +25,7 @@ export default function FYP({ navigation}: any) {
         setCurrentIndex(newIndex)
         setIsPlaying(true)
 
-        videoRefs.current.forEach(async (ref, i) => {
+        videoRefs.current.forEach(async (ref) => {
             if (ref) {
                 await ref.pauseAsync()
                 await ref.setPositionAsync(0)
