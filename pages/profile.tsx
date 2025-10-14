@@ -1,21 +1,66 @@
-import { Text, View } from "react-native";
+import { ScrollView, Text, TouchableNativeFeedback, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { Image } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+const icon = require("../assets/icon.png")
 export default function Profile(){
     return(
-        <SafeAreaView className="flex-1 bg-black">
-            <View className="flex-1 bg-gray-900">
-                <View className="absolute top-0 left-0 right-0">
-                    <View className="items-center bg-black p-4">
+        <View className="flex-1 bg-black">
+            <ScrollView className="flex-1 bg-gray-900">
+                <View className="absolute top-0 left-0 right-0 pt-16">
+                    <View className="flex-row justify-center items-center bg-gray-900 p-4">
                         <Text className="text-lg text-white font-bold">[Nombre de usuario]</Text>
+                        <View className="absolute right-4">
+                            <TouchableOpacity>
+                                <Ionicons
+                                    name="options-outline"
+                                    size={24}
+                                    color={"white"}
+                                />
+                            </TouchableOpacity>
+
+                        </View>
+
                     </View>
                 </View>
 
                 {/* Contenido principal gris */}
-                <View className="flex-1 pt-16">
-                    {/* Aquí va el contenido del perfil */}
+                <View className="flex-1 pt-20 mt-20">
+                    <View>
+                        <Image
+                            className="w-24 h-24 rounded-full mx-auto" 
+                            source={icon}/>
+                        <Text className="text-white text-center pt-4">[@identificador]</Text>
+                    </View>
+
+                    <View className="flex-row justify-center gap-10 pt-4">
+                        <View className="flex-col items-center">
+                            <Text className="text-white font-bold">100</Text>
+                            <Text className="text-white">Seguidos</Text>
+                        </View>
+                        <View className="flex-col items-center">
+                            <Text className="text-white font-bold">1M</Text>
+                            <Text className="text-white">Seguidores</Text>
+                        </View>
+                        <View className="flex-col items-center">
+                            <Text className="text-white font-bold">100M</Text>
+                            <Text className="text-white">Me gusta</Text>
+                        </View>
+                    </View>
+
+                    <View className="flex-row justify-center gap-4 pt-4">
+                        <View>
+                            <TouchableOpacity>
+                                <Text className="text-white text-md bg-gray-600 rounded-lg p-3">Editar Perfil</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+
+                    <View className="items-center pt-4">
+                        <Text className="text-white">Descripcion: me encanta la chota</Text>
+                    </View>
                 </View>
-            </View>
-        </SafeAreaView>
+            </ScrollView>
+        </View>
     )
 }
