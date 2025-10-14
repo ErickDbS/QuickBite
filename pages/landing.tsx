@@ -42,7 +42,7 @@ const Landing = ({ navigation }: any) => {
                     </TouchableOpacity>
                     {/* Mas tarde */}
                     <TouchableOpacity
-                        onPress={() => navigation.navigate("Home")}
+                        onPress={() => navigation.navigate("BottomTap")}
                         className="mt-[1rem] rounded-2xl p-4 w-[50%] justify-center items-center mx-auto"
                     >
                         <Text className="text-lg text-green-400 font-bold">

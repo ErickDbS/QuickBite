@@ -38,7 +38,7 @@ export default function Register({ navigation }: any) {
     console.log('Registro:', values);
     navigation.reset({
       index: 0,
-      routes: [{ name: 'Home' }]
+      routes: [{ name: 'BottomTap' }]
     })
   }
   

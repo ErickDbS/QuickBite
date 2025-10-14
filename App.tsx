@@ -5,7 +5,7 @@ import Register from "./pages/auth/register";
 import FYP from "./pages/fyp";
 import "./global.css";
 import Landing from "./pages/landing";
-import Home from "./pages/home";
+import BottomTap from "./navigation/bottomTap";
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -28,14 +28,9 @@ export default function App() {
                     component={Register}
                 />
                 <Stack.Screen
-                    name="Home"
+                    name="BottomTap"
                     options={{ headerShown: false }}
-                    component={Home}
-                />
-                <Stack.Screen
-                    name="FYP"
-                    options={{ headerShown: false }}
-                    component={FYP}
+                    component={BottomTap}
                 />
             </Stack.Navigator>
         </NavigationContainer>

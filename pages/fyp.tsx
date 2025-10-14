@@ -1,16 +1,18 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View, FlatList, Dimensions, TouchableWithoutFeedback, Animated } from "react-native";
 import { Video, ResizeMode } from "expo-av";
 import { Ionicons } from "@expo/vector-icons";
+import { useIsFocused } from "@react-navigation/native";
 
 
 const { height } = Dimensions.get("window");
 
-export default function FYP({ navigation}: any) {
+export default function FYP() {
     const [currentIndex, setCurrentIndex] = useState(0)
     const videoRefs = useRef<(Video | null)[]>([])
     const [isPlaying, setIsPlaying] = useState(true)
     const fadeAnim = useRef(new Animated.Value(0)).current;
+    const isFocuse = useIsFocused()
 
 
       const data = [
@@ -18,6 +20,14 @@ export default function FYP({ navigation}: any) {
     { id: "2", source: require("../assets/video 2.mp4") },
     { id: "3", source: require("../assets/video 3.mp4") },
   ];
+
+  useEffect(() => {
+    if (!isFocuse){
+      videoRefs.current.forEach((video) => video?.pauseAsync())
+    } else if (isPlaying){
+      videoRefs.current[currentIndex]?.playAsync()
+    }
+  }, [isFocuse])
 
   const onViewableItemsChanged = useRef(async ({ viewableItems }: any) => {
     if (viewableItems.length > 0) {
@@ -59,6 +69,7 @@ export default function FYP({ navigation}: any) {
       }),
     ]).start();
   };
+
 
   const handlePlayPause = async (index: number) => {
     const currentVideo = videoRefs.current[index]
