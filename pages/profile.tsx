@@ -1,5 +1,4 @@
-import { ScrollView, Text, TouchableNativeFeedback, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 const icon = require("../assets/icon.png")
@@ -18,13 +17,10 @@ export default function Profile(){
                                     color={"white"}
                                 />
                             </TouchableOpacity>
-
                         </View>
-
                     </View>
                 </View>
 
-                {/* Contenido principal gris */}
                 <View className="flex-1 pt-20 mt-20">
                     <View>
                         <Image
@@ -32,8 +28,8 @@ export default function Profile(){
                             source={icon}/>
                         <Text className="text-white text-center pt-4">[@identificador]</Text>
                     </View>
-
-                    <View className="flex-row justify-center gap-10 pt-4">
+ 
+                    <View className="flex-row justify-center gap-6 pt-4">
                         <View className="flex-col items-center">
                             <Text className="text-white font-bold">100</Text>
                             <Text className="text-white">Seguidos</Text>
@@ -48,16 +44,21 @@ export default function Profile(){
                         </View>
                     </View>
 
-                    <View className="flex-row justify-center gap-4 pt-4">
+                    <View className="flex-row justify-center gap-1 pt-4">
                         <View>
                             <TouchableOpacity>
-                                <Text className="text-white text-md bg-gray-600 rounded-lg p-3">Editar Perfil</Text>
+                                <Text className="text-white text-md bg-green-600 rounded-lg p-3 font-bold w-[8rem] text-center">Editar Perfil</Text>
+                            </TouchableOpacity>
+                        </View>
+                        <View>
+                            <TouchableOpacity>
+                                <Text className="text-white text-md bg-gray-600 rounded-lg p-3 font-bold w-[3rem] text-center">.</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
 
                     <View className="items-center pt-4">
-                        <Text className="text-white">Descripcion: me encanta la chota</Text>
+                        <Text className="text-white text-md font-bold">Descripcion: me encanta la chota</Text>
                     </View>
                 </View>
             </ScrollView>

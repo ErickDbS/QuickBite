@@ -20,7 +20,7 @@ export default function Home({ navigation }: any){
                 {/* Botones laterales */}
                 <View className="absolute right-4 bottom-24 gap-6 pb-20">
                     <View className="items-center">
-                        <TouchableWithoutFeedback onPress={() => navigation.navigate("Profile")}>
+                        <TouchableWithoutFeedback onPress={() => navigation.navigate("UserProfile")}>
                             <Ionicons 
                                 name="person-circle-outline"
                                 size={34}

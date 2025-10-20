@@ -6,6 +6,7 @@ import FYP from "./pages/fyp";
 import "./global.css";
 import Landing from "./pages/landing";
 import BottomTap from "./navigation/bottomTap";
+import UserProfile from "./pages/userProfile";
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -31,6 +32,12 @@ export default function App() {
                     name="BottomTap"
                     options={{ headerShown: false }}
                     component={BottomTap}
+                />
+
+                <Stack.Screen 
+                    name="UserProfile"
+                    options={{ headerShown: false}}
+                    component={UserProfile}
                 />
             </Stack.Navigator>
         </NavigationContainer>
