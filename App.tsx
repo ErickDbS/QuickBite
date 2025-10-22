@@ -2,11 +2,11 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Login from "./pages/auth/login";
 import Register from "./pages/auth/register";
-import FYP from "./pages/fyp";
 import "./global.css";
 import Landing from "./pages/landing";
 import BottomTap from "./navigation/bottomTap";
 import UserProfile from "./pages/userProfile";
+import CommentsComponent from "./components/commentsComponent";
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -38,6 +38,11 @@ export default function App() {
                     name="UserProfile"
                     options={{ headerShown: false}}
                     component={UserProfile}
+                />
+                <Stack.Screen 
+                    name="Comments"
+                    options={{ headerShown: false}}
+                    component={CommentsComponent}
                 />
             </Stack.Navigator>
         </NavigationContainer>
