@@ -1,5 +1,5 @@
 import { View, Text, TouchableWithoutFeedback, Animated, Dimensions } from "react-native";
-import FYP from "./fyp";
+import FYP from "../components/fyp";
 import { Ionicons } from "@expo/vector-icons";
 import CommentsComponents from "../components/commentsComponent";
 import { useRef, useState } from "react"
@@ -144,7 +144,7 @@ export default function Home({ navigation }: any){
                             position: "absolute",
                             left: 0,
                             right: 0,
-                            height: height / 2,
+                            height: "70%",
                             bottom: 0,
                             backgroundColor: "black",
                             borderTopLeftRadius: 20,

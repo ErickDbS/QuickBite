@@ -55,7 +55,7 @@ export default function UserProfile(){
                     </View>
 
                     <View className="items-center pt-6">
-                        <Text className="text-white font-bold">Descripcion: me encanta la chota</Text>
+                        <Text className="text-white font-bold">Descripcion: aqui va la descripcion que describe</Text>
                     </View>
                 </View>
             </ScrollView>

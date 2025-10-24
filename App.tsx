@@ -6,7 +6,9 @@ import "./global.css";
 import Landing from "./pages/landing";
 import BottomTap from "./navigation/bottomTap";
 import UserProfile from "./pages/userProfile";
-import CommentsComponent from "./components/commentsComponent";
+import Settings from "./components/settings";
+import SettingsPage from "./pages/settings";
+import VideoGrid from "./components/videoGrid";
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -39,10 +41,15 @@ export default function App() {
                     options={{ headerShown: false}}
                     component={UserProfile}
                 />
-                <Stack.Screen 
-                    name="Comments"
-                    options={{ headerShown: false}}
-                    component={CommentsComponent}
+                <Stack.Screen
+                    name="SettingsPage"
+                    options={{headerShown: false}}
+                    component={SettingsPage}
+                />
+                <Stack.Screen
+                    name="VideoGrid"
+                    options={{headerShown: false}}
+                    component={VideoGrid}
                 />
             </Stack.Navigator>
         </NavigationContainer>
